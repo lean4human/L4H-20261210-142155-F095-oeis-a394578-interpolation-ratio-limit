@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-142155-F095-oeis-a394578-interpolation-ratio-limit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 0$, let $p_n\\in\\mathbb{Q}[X]$ be the polynomial of degree at most $n$ that takes the value $0$ at $1$ and the value $1$ at each integer $k$ with $2\\le k\\le n+1$. Define\n$$\na(n)=\\frac{4^n}{2}\\,p_n\\!\\left(n+\\frac12\\right).\n$$\nDoes the real ratio of consecutive terms satisfy\n$$\n\\lim_{n\\to\\infty}\\frac{a(n+1)}{a(n)}=\\frac14\\;?\n$$",
+          "title": "Ratio-limit conjecture for the interpolation sequence OEIS A394578",
+          "value": "The ratio would determine the asymptotic factor between successive terms of the sequence, whose evaluation point varies with the interpolation degree."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，令 $p_n\\in\\mathbb{Q}[X]$ 为次数至多为 $n$ 的插值多项式，它在 $1$ 处取值 $0$，在每个满足 $2\\le k\\le n+1$ 的整数 $k$ 处取值 $1$。定义\n$$\na(n)=\\frac{4^n}{2}\\,p_n\\!\\left(n+\\frac12\\right).\n$$\n相邻两项之比作为实数是否满足下式？\n$$\n\\lim_{n\\to\\infty}\\frac{a(n+1)}{a(n)}=\\frac14\\;?\n$$",
+          "title": "OEIS A394578 插值数列的比值极限猜想",
+          "value": "插值多项式的求值点随次数移动。比值极限将确定该数列相邻两项的渐近倍数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling"
+        ],
+        "locator": "OEIS A394578, revision #36 (30 June 2026), first COMMENT (%C), “Conjecture: a(n+1)/a(n) -> 1/4.” The interpolation definition and indexing are in %N, %t and %O.",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry credits Clark Kimberling as the sequence contributor. The first comment, which states the ratio conjecture, is unsigned. TrureTuring refutes the stated limit for the original interpolation sequence in the fixed Lean declaration D5.S3.Analytic.Interpolation.OEISA394578RatioRefutation.result.",
+        "revision": "e976cc2f5f00b9a6a79225e257d1f5b43f5113f3",
+        "sha256": "0c65ecfa0741cfa528c59857e78b1bdbf3113ee006b58c7d4cda0b652b17dba5"
+      },
+      "state": "preparing",
+      "target_digest": "839e03d5d80027f7e174dc27c55264d32869d10a621b8b5d6586515f83d99dcf"
+    }
+  }
 }
