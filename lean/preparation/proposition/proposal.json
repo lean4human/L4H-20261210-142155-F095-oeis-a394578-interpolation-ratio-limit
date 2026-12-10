@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 0$, let $p_n\\in\\mathbb{Q}[X]$ be the polynomial of degree at most $n$ that takes the value $0$ at $1$ and the value $1$ at each integer $k$ with $2\\le k\\le n+1$.",
+      "id": "interpolation",
+      "lean_fragment": "noncomputable def a394578Interpolant (n : ℕ) : ℚ[X] :=\n  Lagrange.interpolate (Finset.range (n + 1)) (fun i : ℕ => (i : ℚ) + 1)\n    (fun i => if i = 0 then 0 else 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\na(n)=\\frac{4^n}{2}\\,p_n\\!\\left(n+\\frac12\\right).\n$$",
+      "id": "sequence-definition",
+      "lean_fragment": "noncomputable def a394578Term (n : ℕ) : ℚ :=\n  (4 ^ n / 2) * (a394578Interpolant n).eval ((n : ℚ) + 1 / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=0$. For $n=0$ the only interpolation node is $1$, so $p_0$ is the zero polynomial and $a(0)=0$.",
+      "id": "zero-index",
+      "lean_fragment": "noncomputable def a394578Interpolant (n : ℕ) : ℚ[X] :=\n  Lagrange.interpolate (Finset.range (n + 1)) (fun i : ℕ => (i : ℚ) + 1)\n    (fun i => if i = 0 then 0 else 1)\n\n/-- The term of A394578 obtained by evaluating and scaling the interpolant. -/\nnoncomputable def a394578Term (n : ℕ) : ℚ :=\n  (4 ^ n / 2) * (a394578Interpolant n).eval ((n : ℚ) + 1 / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real ratios in the limit are taken for $n\\ge 1$.",
+      "id": "positive-index-tail",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Tendsto (fun n : ℕ => (a394578Term (n + 1) : ℝ) / (a394578Term n : ℝ))\n    atTop (𝓝 (1 / 4 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the real ratio of consecutive terms satisfy\n$$\n\\lim_{n\\to\\infty}\\frac{a(n+1)}{a(n)}=\\frac14\\;?\n$$",
+      "id": "conjectured-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Tendsto (fun n : ℕ => (a394578Term (n + 1) : ℝ) / (a394578Term n : ℝ))\n    atTop (𝓝 (1 / 4 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e976cc2f5f00b9a6a79225e257d1f5b43f5113f3",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the positive real limit claim for the original offset-zero rational interpolation sequence. The source review links the definition and the limit to the printed entry.",
+      "credit": "Clark Kimberling is credited for the OEIS entry. The first comment is unsigned in revision 36. The fixed TrureTuring declaration gives the later refutation.",
+      "motivation": "The interpolation degree and evaluation point grow together. The proposed limit concerns the long-run multiplicative change between successive terms.",
+      "statement": "For each integer $n\\ge 0$, let $p_n\\in\\mathbb{Q}[X]$ be the polynomial of degree at most $n$ that takes the value $0$ at $1$ and the value $1$ at each integer $k$ with $2\\le k\\le n+1$. Define\n$$\na(n)=\\frac{4^n}{2}\\,p_n\\!\\left(n+\\frac12\\right).\n$$\nDoes the real ratio of consecutive terms satisfy\n$$\n\\lim_{n\\to\\infty}\\frac{a(n+1)}{a(n)}=\\frac14\\;?\n$$",
+      "title": "Ratio-limit conjecture for the interpolation sequence OEIS A394578"
+    },
+    "zh": {
+      "contribution": "冻结目标按原下标定义有理插值数列，并将比值趋于四分之一的正向断言形式化为实数极限。审核逐项对应原文定义和结论。",
+      "credit": "OEIS 条目注明 Clark Kimberling 为数列贡献者。第 36 版第一条评论未署名。固定版本的 TrureTuring 声明给出了后续的完整否证。",
+      "motivation": "插值多项式的次数上界与求值点随下标一同改变。猜想询问数列相邻两项的实数比值是否趋于四分之一。",
+      "statement": "对每个整数 $n\\ge 0$，令 $p_n\\in\\mathbb{Q}[X]$ 为次数至多为 $n$ 的插值多项式，它在 $1$ 处取值 $0$，在每个满足 $2\\le k\\le n+1$ 的整数 $k$ 处取值 $1$。定义\n$$\na(n)=\\frac{4^n}{2}\\,p_n\\!\\left(n+\\frac12\\right).\n$$\n相邻两项之比作为实数是否满足下式？\n$$\n\\lim_{n\\to\\infty}\\frac{a(n+1)}{a(n)}=\\frac14\\;?\n$$",
+      "title": "OEIS A394578 插值数列的比值极限猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-142155-F095-oeis-a394578-interpolation-ratio-limit",
+  "review_scope": {
+    "boundary_cases": "At index zero the one-node interpolant is zero and the term is zero. Natural atTop gives the same limit on the positive-index tail, where the denominators are positive.",
+    "correspondence": {
+      "conclusion": "The proposition asserts that the consecutive-term ratio in the real numbers converges to one quarter. The associated disproof negates that proposition.",
+      "correspondence": "Unfolding the frozen term and the fixed upstream term gives the same rational Lagrange expression. Unfolding the two limit propositions gives the same real Tendsto expression after renaming those definitions.",
+      "definitions": "The map i + 1 on Finset.range (n + 1) and the value branch at i = 0 encode the prescribed rational interpolant. The exact term uses rational evaluation at n + 1/2 and the scale 4^n/2.",
+      "hypotheses": "Every n is a nonnegative integer. The interpolant has degree at most n and the ordinary ratio concerns the tail from n = 1. The conjecture itself adds no other hypotheses.",
+      "reviewer": "site-review-L3vcYRjoj-K56JeRpbjT-OcogiGt4HvqQgCsgoUkZtk",
+      "scope": "The target covers all the original first-comment ratio claim. Mathar’s second comment and the dossier questions about the true limit and integrality remain separate.",
+      "source_statement": "OEIS A394578 revision 36, first %C, asks whether the ratio of consecutive terms tends to one quarter. The definition and offset are in %N, %t and %O."
+    },
+    "dependencies": "The target imports Mathlib for interpolation, exact rational arithmetic, real casts and filters. The later disproof imports the fixed OEISA394578RatioRefutation module separately.",
+    "domains": "Indices are natural, nodes and polynomial evaluation are rational, and both the consecutive quotient and its proposed limit belong to the real numbers.",
+    "nonvacuity": "There is a uniquely prescribed interpolant at each n, and the fixed Lean proof records positivity of terms for n at least one. The real ratio is evaluated on an infinite tail.",
+    "preparer": "site-publication-e976cc2f5f00b9a6a79225e257d1f5b43f5113f3",
+    "reviewer": "site-review-L3vcYRjoj-K56JeRpbjT-OcogiGt4HvqQgCsgoUkZtk",
+    "source_sha256": "0c65ecfa0741cfa528c59857e78b1bdbf3113ee006b58c7d4cda0b652b17dba5",
+    "target_digest": "839e03d5d80027f7e174dc27c55264d32869d10a621b8b5d6586515f83d99dcf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling"
+    ],
+    "locator": "OEIS A394578, revision #36 (30 June 2026), first COMMENT (%C), “Conjecture: a(n+1)/a(n) -> 1/4.” The interpolation definition and indexing are in %N, %t and %O.",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry credits Clark Kimberling as the sequence contributor. The first comment, which states the ratio conjecture, is unsigned. TrureTuring refutes the stated limit for the original interpolation sequence in the fixed Lean declaration D5.S3.Analytic.Interpolation.OEISA394578RatioRefutation.result.",
+    "revision": "e976cc2f5f00b9a6a79225e257d1f5b43f5113f3",
+    "sha256": "0c65ecfa0741cfa528c59857e78b1bdbf3113ee006b58c7d4cda0b652b17dba5"
+  },
+  "source_digest": "0c65ecfa0741cfa528c59857e78b1bdbf3113ee006b58c7d4cda0b652b17dba5",
+  "sources": {
+    "README.md": {
+      "sha256": "0c65ecfa0741cfa528c59857e78b1bdbf3113ee006b58c7d4cda0b652b17dba5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial Filter\nopen scoped Topology\n\n/-- The rational interpolant for the nodes listed in OEIS A394578. -/\nnoncomputable def a394578Interpolant (n : ℕ) : ℚ[X] :=\n  Lagrange.interpolate (Finset.range (n + 1)) (fun i : ℕ => (i : ℚ) + 1)\n    (fun i => if i = 0 then 0 else 1)\n\n/-- The term of A394578 obtained by evaluating and scaling the interpolant. -/\nnoncomputable def a394578Term (n : ℕ) : ℚ :=\n  (4 ^ n / 2) * (a394578Interpolant n).eval ((n : ℚ) + 1 / 2)\n\n/-- The ratio limit asserted in the first OEIS A394578 comment. -/\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun n : ℕ => (a394578Term (n + 1) : ℝ) / (a394578Term n : ℝ))\n    atTop (𝓝 (1 / 4 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "839e03d5d80027f7e174dc27c55264d32869d10a621b8b5d6586515f83d99dcf"
+  },
+  "target_id": "proposition"
+}

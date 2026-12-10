@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the index set is the singleton containing 0, so the construction takes the sole node to be 1 with value 0. The condition on k from 2 through n + 1 is empty there.",
+      "clause": "interpolation",
+      "conclusion": "The named interpolant is exactly the polynomial p_n in OEIS %N and the frozen statement. The source asks about a sequence built from this polynomial.",
+      "definitions": "Lagrange.interpolate over the rationals defines the unique interpolant of degree at most n at the n + 1 distinct nodes. The branch i = 0 supplies 0 at node 1 and the other branch supplies 1 at nodes 2 through n + 1.",
+      "dependencies": "This clause uses Mathlib Lagrange interpolation over the rational polynomial ring and Finset.range. The source data enter directly as the node map and the value function.",
+      "hypotheses": "The degree cap and the node values specify the interpolant. The consecutive rational nodes are distinct for each n, so there is no extra hypothesis on the data or on n.",
+      "nonvacuity": "For every n the range contains 0 and the node function is injective there. Interpolation therefore gives a polynomial for each input, including the singleton case.",
+      "quantifiers": "Every nonnegative integer n is a natural n in Lean. For that n, the natural index runs from 0 through n, and its rational node i + 1 runs through the integers from 1 through n + 1.",
+      "scope_and_credit": "OEIS A394578 revision 36, %N and the %t interpolation code, specify these data. The entry credits Clark Kimberling as sequence contributor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the scale is 1/2 and the evaluation point is 1/2. The zero interpolant therefore gives a(0) = 0.",
+      "clause": "sequence-definition",
+      "conclusion": "The Lean definition computes precisely the frozen a(n) at every stated index, with the coefficient 4^n/2 outside the polynomial evaluation.",
+      "definitions": "The term is the rational evaluation of a394578Interpolant n at n + 1/2 multiplied by 4 to the power n divided by 2. This is the normalization printed in %t and is equal to 2 to the power (2n − 1) as in %N.",
+      "dependencies": "The only problem-specific dependency is a394578Interpolant. Polynomial.eval and rational arithmetic supply the evaluation and scaling.",
+      "hypotheses": "The term depends only on the already specified rational interpolant. Lean computes the scale and the half-integer evaluation point in the rationals, so the fraction is exact.",
+      "nonvacuity": "Polynomial evaluation is defined at every rational point and the rational denominator in the scale is the fixed number 2. Hence each index yields a term of the sequence.",
+      "quantifiers": "The term is defined for each natural n, including zero. The exponent, interpolant index and evaluation point all use that same n.",
+      "scope_and_credit": "The normalization and moving evaluation point are stated in %N and %t of revision 36. This clause preserves the native terms used by the unsigned first comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is exactly one node at n = 0. The ordinary real ratio with a(0) as denominator is excluded from the asymptotic tail.",
+      "clause": "zero-index",
+      "conclusion": "The formulas retain the original offset and yield p_0 equal to the zero polynomial and a(0) equal to zero, as the frozen assumptions explain.",
+      "definitions": "Finset.range (0 + 1) selects the single node 1. Its prescribed zero value gives the zero polynomial under the degree bound, and evaluation of that polynomial gives zero.",
+      "dependencies": "This computation uses the specialized node range, the zero branch, polynomial evaluation and rational scaling already present in the two definitions.",
+      "hypotheses": "The zero index is part of the source offset and no positivity restriction is imposed on the term definition. The condition for nodes 2 through n + 1 is empty at zero.",
+      "nonvacuity": "The n = 0 term exists even though the ratio at that index has a zero denominator. The ratio assertion uses the eventual behavior of a sequence with a positive-index tail.",
+      "quantifiers": "This clause concerns the one index n = 0 within the full natural sequence, and preserves that index in both the interpolation and term definitions.",
+      "scope_and_credit": "OEIS %O gives offset zero. The %t code starts its interpolation data with one zero, and the sequence data in %S start with 0.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original term a(0) is kept and ordinary division by it is excluded from the tail. The first actual tail denominator is a(1), which the OEIS data give as 1.",
+      "clause": "positive-index-tail",
+      "conclusion": "Extending the ratio function to the single index zero leaves Tendsto at natural atTop unchanged. The Lean target therefore expresses the same real tail limit tested in the frozen assumptions.",
+      "definitions": "Lean takes the ratio after casting both rational terms into the reals. Real division is total in Lean and gives a conventional value at the zero denominator for n = 0.",
+      "dependencies": "This correspondence uses Filter.atTop and the real division convention. The fixed TrureTuring source documents denominator positivity for this already defined sequence.",
+      "hypotheses": "The statement does not assume nonvanishing for an arbitrary sequence. Here a(n) is positive for every n at least one by the existing fixed result proof at lines 45–47 and 123–131.",
+      "nonvacuity": "There are arbitrarily large natural indices at least one. The archived fixed proof shows positive denominators throughout that tail, so ordinary real division is defined there.",
+      "quantifiers": "The usual ratios are taken for natural n at least one. The atTop filter has the tail from one onward as an eventual set, so the same limiting statement can be expressed on all naturals.",
+      "scope_and_credit": "Starting ordinary ratios at one is an explanatory consequence of the OEIS offset and initial zero. The fixed TrureTuring proof confirms positivity on the resulting tail.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any value assigned to the n = 0 ratio is irrelevant to the limit. Every n at least one uses the ordinary quotient of the two exact terms after casting to the reals.",
+      "clause": "conjectured-limit",
+      "conclusion": "wishpool_target_prop is the positive assertion of convergence to one quarter, matching the first %C. The attached upstream result has the negation of this same assertion as its conclusion.",
+      "definitions": "Tendsto from natural atTop to the real neighborhood filter at 1/4 is the conventional real limit of the consecutive-term ratios.",
+      "dependencies": "The limit uses Mathlib Filter.Tendsto, atTop and real neighborhoods, together with the previously defined a394578Term. The separate disproof is linked to the fixed TrureTuring result.",
+      "hypotheses": "The convergent-ratio assertion uses the native interpolation sequence on its tail. No recurrence, D-finiteness, integrality or guess at the actual limit is used as a hypothesis.",
+      "nonvacuity": "The claim tests the ratios along the infinite tail of the actual OEIS sequence. The recorded refutation addresses that tail, beyond the finitely many listed sample values.",
+      "quantifiers": "The limit is as natural n tends to infinity with the numerator term at n + 1 and the denominator term at n. The assertion has no free parameters or additional premises.",
+      "scope_and_credit": "The first %C is unsigned and states the conjecture verbatim. TrureTuring supplies the complete refutation of this candidate limit. The second %C belongs to the separate Mathar conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "058d40f72d1ea92693d3bd166fea5a2707c44677d9e130ca1b7798eba724ac09",
+  "repository": "lean4human/L4H-20261210-142155-F095-oeis-a394578-interpolation-ratio-limit",
+  "reviewer_operation": "site-review-L3vcYRjoj-K56JeRpbjT-OcogiGt4HvqQgCsgoUkZtk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full first-comment conjecture is represented: the OEIS definition in %N and %t specifies the degree bound, interpolation nodes and values, evaluation point and normalization, and %O supplies offset zero. The frozen manuscript records the zero term and explains the positive tail for ordinary real ratios. The Lean target uses that exact sequence, casts the terms to real numbers and asserts convergence of the forward ratio to one quarter at natural atTop. The second comment and the later disproof have their own scopes and are not incorporated as assumptions.",
+  "source_digest": "0c65ecfa0741cfa528c59857e78b1bdbf3113ee006b58c7d4cda0b652b17dba5",
+  "target_id": "proposition"
+}
